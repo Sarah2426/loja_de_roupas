@@ -11,7 +11,13 @@ import '../models/acessorio.dart';
 class ArmazenamentoProdutos {
   static const String chave = 'produtos_cadastrados';
 
-  // Salva todos os produtos no armazenamento local.
+  // Verifica se já existem dados armazenados.
+  static Future<bool> existeDadosSalvos() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(chave);
+  }
+
+  // Salva a lista de produtos.
   static Future<void> salvar(List<Produto> produtos) async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -49,7 +55,7 @@ class ArmazenamentoProdutos {
     await prefs.setString(chave, jsonEncode(lista));
   }
 
-  // Recupera os produtos salvos.
+  // Recupera os produtos armazenados.
   static Future<List<Produto>> carregar() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -61,7 +67,7 @@ class ArmazenamentoProdutos {
 
     final List<dynamic> lista = jsonDecode(dados);
 
-    return lista.map((item) {
+    return lista.map<Produto>((item) {
       final produto = Map<String, dynamic>.from(item);
 
       switch (produto['tipoProduto']) {
