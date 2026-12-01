@@ -6,6 +6,7 @@ import '../models/calcado.dart';
 import '../models/produto.dart';
 import '../models/roupa.dart';
 import 'detalhes_produto.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -98,9 +99,11 @@ class _ListaProdutosPageState extends State<ListaProdutosPage> {
 
   void cadastrarProduto() {
     final nome = nomeController.text.trim();
+
     final preco = double.tryParse(
       precoController.text.trim().replaceAll(',', '.'),
     );
+
     final estoque = int.tryParse(estoqueController.text.trim());
 
     if (nome.isEmpty || preco == null || estoque == null) {
@@ -235,6 +238,18 @@ class _ListaProdutosPageState extends State<ListaProdutosPage> {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 12),
                   child: ListTile(
+                    // Abre a tela de detalhes ao selecionar o produto.
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DetalhesProdutoPage(
+                            produto: produto,
+                          ),
+                        ),
+                      );
+                    },
+
                     leading: Icon(_icone(produto), size: 35),
                     title: Text(produto.nome),
                     subtitle: Text(
@@ -287,6 +302,7 @@ class _ListaProdutosPageState extends State<ListaProdutosPage> {
       final chuva = produto.adequadoParaChuva()
           ? 'serve para chuva'
           : 'não serve para chuva';
+
       return 'Nº ${produto.tamanho} • ${produto.tipo} • $chuva';
     }
 
@@ -294,6 +310,7 @@ class _ListaProdutosPageState extends State<ListaProdutosPage> {
       final pers = produto.podePersonalizar()
           ? 'personalizável'
           : 'não personalizável';
+
       return '${produto.tipo} • ${produto.material} • $pers';
     }
 
