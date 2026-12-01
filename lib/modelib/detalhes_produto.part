@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+
+import '../models/produto.dart';
+import '../models/roupa.dart';
+import '../models/calcado.dart';
+import '../models/acessorio.dart';
+
+class DetalhesProdutoPage extends StatelessWidget {
+  final Produto produto;
+
+  const DetalhesProdutoPage({
+    super.key,
+    required this.produto,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Detalhes do Produto'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Icon(
+                    _icone(),
+                    size: 70,
+                    color: Colors.blue,
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                Text(
+                  produto.nome,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  'Preço: R\$ ${produto.preco.toStringAsFixed(2).replaceAll('.', ',')}',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    color: Colors.green,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const Divider(height: 30),
+
+                const Text(
+                  'Informações do produto',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                _informacao('ID', produto.id.toString()),
+                _informacao('Estoque', '${produto.estoque} unidades'),
+
+                if (produto.descricao != null)
+                  _informacao('Descrição', produto.descricao!),
+
+                if (produto is Roupa) ...[
+                  _informacao('Tamanho', produto.tamanho),
+                  _informacao('Cor', produto.cor),
+                  _informacao('Tecido', produto.tecido),
+                ],
+
+                if (produto is Calcado) ...[
+                  _informacao('Tamanho', produto.tamanho.toString()),
+                  _informacao('Tipo', produto.tipo),
+                  _informacao(
+                    'Impermeável',
+                    produto.impermeavel ? 'Sim' : 'Não',
+                  ),
+                ],
+
+                if (produto is Acessorio) ...[
+                  _informacao('Tipo', produto.tipo),
+                  _informacao('Material', produto.material),
+                  _informacao(
+                    'Personalizável',
+                    produto.podePersonalizar() ? 'Sim' : 'Não',
+                  ),
+                ],
+
+                const Spacer(),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: const Icon(Icons.arrow_back),
+                    label: const Text('Voltar para a lista'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _informacao(String titulo, String valor) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '$titulo: ',
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Expanded(child: Text(valor)),
+        ],
+      ),
+    );
+  }
+
+  IconData _icone() {
+    if (produto is Roupa) return Icons.checkroom;
+    if (produto is Calcado) return Icons.directions_walk;
+    if (produto is Acessorio) return Icons.watch;
+
+    return Icons.shopping_bag;
+  }
+}
