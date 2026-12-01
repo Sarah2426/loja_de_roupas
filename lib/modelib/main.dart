@@ -5,7 +5,7 @@ import '../models/acessorio.dart';
 import '../models/calcado.dart';
 import '../models/produto.dart';
 import '../models/roupa.dart';
-
+import 'detalhes_produto.dart';
 void main() {
   runApp(const MyApp());
 }
